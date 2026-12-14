@@ -1,17 +1,23 @@
 package com.gildedrose;
 
+import com.gildedrose.Item;
+
 class GildedRose {
-    private static final String AGED_BRIE = "Aged Brie";
-    private static final String BACKSTAGE_PASS = "Backstage passes to a TAFKAL80ETC concert";
-    private static final String SULFURAS = "Sulfuras, Hand of Ragnaros";
-    private static final String CONJURED = "Conjured";
-
-    private static final int MIN_QUALITY = 0;
-    private static final int MAX_QUALITY = 50;
-    private static final int BACKSTAGE_DOUBLE_INCREASE_DAYS = 10;
-    private static final int BACKSTAGE_TRIPLE_INCREASE_DAYS = 5;
-
+    
     Item[] items;
+    static final int MAX_QUALITY = 50;
+         static final int MIN_QUALITY = 0;
+        
+         static final String AGED_BRIE = "Aged Brie";
+         static final String BACKSTAGE_PASS = "Backstage passes to a TAFKAL80ETC concert";
+         static final String SULFURAS = "Sulfuras, Hand of Ragnaros";
+         static final String CONJURED = "Conjured";
+
+    
+    
+         static final int BACKSTAGE_DOUBLE_INCREASE_DAYS = 10;
+         static final int BACKSTAGE_TRIPLE_INCREASE_DAYS = 5;
+   
 
     public GildedRose(Item[] items) {
         this.items = items;
@@ -65,15 +71,5 @@ class GildedRose {
         return item.name.equals(SULFURAS);
     }
 
-    private boolean hasPassedSellByDate(Item item) {
-        return item.sellIn <= 0;
-    }
-
-    private void increaseQuality(Item item, int amount) {
-        item.quality = Math.min(MAX_QUALITY, item.quality + amount);
-    }
-
-    private void decreaseQuality(Item item, int amount) {
-        item.quality = Math.max(MIN_QUALITY, item.quality - amount);
-    }
+    
 }

@@ -19,7 +19,39 @@ public class Item {
         return this.name + ", " + this.sellIn + ", " + this.quality;
     }
 
-      abstract class ShelfItem{
-        public abstract void updateQuality();
+}
+
+abstract class ShelfItem{
+        Item item;
+         static final int MAX_QUALITY = 50;
+         static final int MIN_QUALITY = 0;
+        
+         static final String AGED_BRIE = "Aged Brie";
+         static final String BACKSTAGE_PASS = "Backstage passes to a TAFKAL80ETC concert";
+         static final String SULFURAS = "Sulfuras, Hand of Ragnaros";
+         static final String CONJURED = "Conjured";
+
+    
+    
+         static final int BACKSTAGE_DOUBLE_INCREASE_DAYS = 10;
+         static final int BACKSTAGE_TRIPLE_INCREASE_DAYS = 5;
+         abstract void updateQuality();
+    boolean hasPassedSellByDate(Item item) {
+        return item.sellIn <= 0;
+
+    }
+
+     void increaseQuality(Item item, int amount) {
+        item.quality = Math.min(MAX_QUALITY, item.quality + amount);
+    }
+
+     void decreaseQuality(Item item, int amount) {
+        item.quality = Math.max(MIN_QUALITY, item.quality - amount);
     }
 }
+
+
+abstract class AgedBrie{
+
+}
+
