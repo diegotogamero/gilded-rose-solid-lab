@@ -22,7 +22,8 @@ public class Item {
 }
 
 abstract class ShelfItem{
-        Item item;
+         protected final Item item;
+         ShelfItem (Item item) {this.item = item;}
          static final int MAX_QUALITY = 50;
          static final int MIN_QUALITY = 0;
         
@@ -51,7 +52,8 @@ abstract class ShelfItem{
 }
 
 
-abstract class AgedBrie{
-
+class AgedBrie extends ShelfItem {
+    AgedBrie(Item item) { super(item); }
+    protected void updateQuality() { increaseQuality(hasPassedSellByDate() ? 2 : 1); }
 }
 
